@@ -238,6 +238,15 @@
     });
     watch.observe(document.getElementById('cta-top'));
     watch.observe(document.getElementById('closing'));
+
+    // ?from=◯◯ で来たときは、エルメの流入経路（QRコードアクション）のURLにボタンの行き先を替える
+    var LINKS = {
+      'yt-long': 'https://s.lmes.jp/landing-qr/2007081688-JwlenAa9?uLand=udZpAZ'  // YouTube長尺の概要欄（12/14）
+    };
+    var from = new URLSearchParams(location.search).get('from');
+    if (from && LINKS[from]) {
+      document.querySelectorAll('a.cta').forEach(function (a) { a.href = LINKS[from]; });
+    }
   })();
 </script>
 </body>
